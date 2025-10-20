@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>資金調達支援サービス - 金融のプロとAIの専門家が伴走</title>
+    
+    <!-- Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Noto Sans JP --><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* カスタムスタイル */
+        :root {
+            --color-navy: #192A4D; /* メインの濃紺 */
+            --color-gold: #B8860B; /* やや落ち着いた金色 */
+            --color-light-bg: #F8F9FA; /* 明るい背景色 */
+        }
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #FFFFFF;
+            color: var(--color-navy);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        /* ヒーローセクションの背景キャンバス */
+        #particle-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        /* コンテンツがキャンバスより手前に来るように設定 */
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        /* スクロールアニメーション用のクラス */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* チェックマークアイコンのスタイル */
+        .checkmark {
+            display: inline-block;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--color-gold);
+            color: white;
+            text-align: center;
+            line-height: 22px;
+            font-size: 14px;
+            margin-right: 8px;
+            flex-shrink: 0;
+        }
+        /* CTAボタンのスタイル */
+        .cta-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- Header & Navigation --><header class="fixed top-0 left-0 right-0 z-50 p-4 transition-all duration-300">
+        <nav class="container mx-auto flex justify-center items-center">
+            <div class="bg-white/80 backdrop-blur-sm rounded-full px-6 py-2 shadow-md">
+                <ul class="flex items-center space-x-4 md:space-x-6 text-sm text-[var(--color-navy)]">
+                    <li><a href="#problem" class="hover:text-[var(--color-gold)] transition-colors">お悩み</a></li>
+                    <li><a href="#solution" class="hover:text-[var(--color-gold)] transition-colors">解決策</a></li>
+                    <li><a href="#profile" class="hover:text-[var(--color-gold)] transition-colors">実績</a></li>
+                    <li><a href="#flow" class="hover:text-[var(--color-gold)] transition-colors">流れ</a></li>
+                    <li><a href="#faq" class="hover:text-[var(--color-gold)] transition-colors">FAQ</a></li>
+                    <li><a href="#cta" class="bg-[var(--color-gold)] text-white px-4 py-1 rounded-full hover:opacity-90 transition-opacity text-xs">無料相談</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ① ファーストビュー (HEROセクション) --><section id="hero" class="relative h-screen min-h-[700px] w-full flex flex-col items-center justify-center bg-slate-50 text-[var(--color-navy)] text-center overflow-hidden">
+            <canvas id="particle-canvas"></canvas>
+            <div class="hero-content px-4">
+                <h1 class="text-3xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-6">
+                    審査する側と、借りる側。<br>融資を知り尽くした専門家が伴走します。
+                </h1>
+                <p class="text-base md:text-lg text-gray-700 max-w-3xl mx-auto mb-10">
+                    元銀行員・事業再生コンサルの経験、そして起業家としての調達経験を活かし、<br>あなたの創業融資を最短ルートで成功に導きます。
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4 text-sm font-bold mb-12">
+                    <span class="flex items-center bg-white py-2 px-4 rounded-full shadow-sm"><span class="checkmark">✓</span>累計支援50億円の実績</span>
+                    <span class="flex items-center bg-white py-2 px-4 rounded-full shadow-sm"><span class="checkmark">✓</span>完全成功報酬で費用リスクゼロ</span>
+                    <span class="flex items-center bg-white py-2 px-4 rounded-full shadow-sm"><span class="checkmark">✓</span>全国対応オンライン完結</span>
+                </div>
+                <a href="https://timerex.net/s/createground.corp_5fe3/26c6761a" target="_blank" rel="noopener noreferrer" class="cta-button inline-block bg-[var(--color-gold)] text-white font-bold text-lg py-4 px-12 rounded-full hover:bg-opacity-90">
+                    プロに15分間、無料で相談する
+                </a>
+            </div>
+        </section>
+
+        <!-- ② お悩みセクション --><section id="problem" class="py-20 md:py-24 bg-white">
+            <div class="container mx-auto px-6 max-w-4xl scroll-reveal">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[var(--color-navy)] mb-4">創業融資の準備、<br class="sm:hidden">こんなことで悩んでいませんか？</h2>
+                    <p class="text-gray-600">一つでも当てはまったら、専門家にご相談ください。</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6 text-lg">
+                    <div class="flex items-center p-4 rounded-lg"><span class="text-2xl mr-4 text-[var(--color-gold)]">✓</span>そもそも事業計画書の書き方がわからない</div>
+                    <div class="flex items-center p-4 rounded-lg"><span class="text-2xl mr-4 text-[var(--color-gold)]">✓</span>自己流で申請して審査に落ちるのが怖い</div>
+                    <div class="flex items-center p-4 rounded-lg"><span class="text-2xl mr-4 text-[var(--color-gold)]">✓</span>自分の事業でいくら借りられるか見当もつかない</div>
+                    <div class="flex items-center p-4 rounded-lg"><span class="text-2xl mr-4 text-[var(--color-gold)]">✓</span>面談で何を、どこまで話せば良いか不安</div>
+                    <div class="flex items-center p-4 rounded-lg"><span class="text-2xl mr-4 text-[var(--color-gold)]">✓</span>数字の計画を作るのが苦手で、手が止まっている</div>
+                    <div class="flex items-center p-4 rounded-lg"><span class="text-2xl mr-4 text-[var(--color-gold)]">✓</span>毎日忙しくて、書類準備に時間をかけられない</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ③ 解決策セクション --><section id="solution" class="py-20 md:py-24 bg-[var(--color-light-bg)]">
+            <div class="container mx-auto px-6 text-center scroll-reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-[var(--color-navy)] mb-4">その悩み、融資支援50億円のプロが<br>すべて解決します。</h2>
+                <p class="max-w-2xl mx-auto text-gray-600 mb-16">金融機関の視点と、実績に裏打ちされたノウハウで、あなたの資金調達を成功へと導きます。</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <!-- Card 1 --><div class="bg-white p-8 rounded-xl shadow-lg text-left">
+                        <h3 class="text-xl font-bold mb-3">金融機関が「通したくなる」計画書</h3>
+                        <p class="text-gray-600 leading-relaxed">元銀行員・再生コンサルの視点で、担当者が稟議を書きやすい事業計画書・資金繰り表を一緒に作成。あなたの事業の魅力を最大限に引き出します。</p>
+                    </div>
+                    <!-- Card 2 --><div class="bg-white p-8 rounded-xl shadow-lg text-left">
+                        <h3 class="text-xl font-bold mb-3">AIの知見で、計画書をブラッシュアップ</h3>
+                        <p class="text-gray-600 leading-relaxed">Amazon1位の著者が持つAI活用ノウハウで、あなたの事業アイデアを説得力のある言葉に変換。事業計画書の文章作成や構成整理を効率化します。</p>
+                    </div>
+                    <!-- Card 3 --><div class="bg-white p-8 rounded-xl shadow-lg text-left">
+                        <h3 class="text-xl font-bold mb-3">自信を持って臨めるリアルな面談対策</h3>
+                        <p class="text-gray-600 leading-relaxed">実際に聞かれる可能性の高い質問を網羅した、実践的な模擬面談を実施。受け答えの質を磨き、自信を持って本番に臨めます。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ④ プロフィール・実績セクション --><section id="profile" class="py-20 md:py-32 bg-white">
+            <div class="container mx-auto px-6 scroll-reveal">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[var(--color-navy)] mb-4">なぜ、私たちが選ばれるのか？</h2>
+                    <p class="max-w-2xl mx-auto text-gray-600">それは、金融とAI、双方における圧倒的な「実績」があるからです。</p>
+                </div>
+                <div class="flex flex-col md:flex-row items-center gap-12 max-w-5xl mx-auto bg-slate-50 p-8 md:p-12 rounded-2xl shadow-sm">
+                    <div class="w-full md:w-1/3 flex-shrink-0">
+                        <img src="https://placehold.co/400x400/E2E8F0/192A4D?text=Keiji+Isayama" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/400x400/E2E8F0/192A4D?text=Profile+Image';"
+                             alt="代表取締役 諌山 圭司" class="rounded-full shadow-lg w-48 h-48 md:w-full md:h-auto object-cover mx-auto">
+                    </div>
+                    <div class="w-full md:w-2/3 text-center md:text-left">
+                        <h3 class="text-2xl font-bold text-[var(--color-navy)]">諌山 圭司 (Keiji Isayama)</h3>
+                        <p class="text-gray-600 mb-6">合同会社Create Ground 代表</p>
+                        <div class="space-y-4 text-left">
+                            <div>
+                                <h4 class="font-bold text-lg">金融のプロフェッショナルとして</h4>
+                                <p class="text-gray-700 leading-relaxed text-sm">
+                                    みずほ銀行、事業再生コンサルを経て、**銀行員として累計50億円の融資**に携わった経験と、自ら**起業家として1,600万円の融資、及び4,000万円のエクイティ調達応諾**の実績を持つ資金調達の専門家です。金融機関と投資家の視点を熟知し、あなたの事業計画を「通る」計画へと昇華させます。
+                                </p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">AIの専門家として</h4>
+                                <p class="text-gray-700 leading-relaxed text-sm">
+                                    「ChatGPT」や「Dify」に関する**書籍を3冊出版し、全著作がAmazonカテゴリ1位を獲得**。AIを活用した効率的な情報収集や資料作成を得意とし、あなたの融資準備を圧倒的に効率化します。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 実績・著書 --><div class="mt-20 text-center">
+                    <h3 class="text-2xl font-bold text-[var(--color-navy)] mb-8">実績・著書</h3>
+                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 md:gap-12 max-w-3xl mx-auto">
+                        <a href="#" class="block transform transition-transform duration-300 hover:-translate-y-2">
+                            <img src="https://placehold.co/300x450/192A4D/FFFFFF?text=ChatGPT%0A%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E6%B4%BB%E7%94%A8%0A%E3%82%A2%E3%82%A4%E3%83%87%E3%82%A3%E3%82%A2%E4%BA%8B%E5%85%B8" 
+                                 onerror="this.onerror=null;this.src='https://placehold.co/300x450/192A4D/FFFFFF?text=Book+1';"
+                                 alt="ChatGPT ビジネス活用アイデア事典" class="rounded-lg shadow-2xl w-full h-auto object-cover">
+                        </a>
+                        <a href="#" class="block transform transition-transform duration-300 hover:-translate-y-2">
+                             <img src="https://placehold.co/300x450/192A4D/FFFFFF?text=Dify%0A%E5%BE%B9%E5%BA%95%E6%B4%BB%E7%94%A8%E3%82%AC%E3%82%A4%E3%83%89" 
+                                  onerror="this.onerror=null;this.src='https://placehold.co/300x450/192A4D/FFFFFF?text=Book+2';"
+                                  alt="生成AIアプリ開発入門 Dify徹底活用ガイド" class="rounded-lg shadow-2xl w-full h-auto object-cover">
+                        </a>
+                        <a href="#" class="block transform transition-transform duration-300 hover:-translate-y-2">
+                             <img src="https://placehold.co/300x450/192A4D/FFFFFF?text=Dify%0A%E3%80%90%E5%AE%9F%E8%B7%B5%E7%B7%A8%E3%80%91" 
+                                  onerror="this.onerror=null;this.src='https://placehold.co/300x450/192A4D/FFFFFF?text=Book+3';"
+                                  alt="Dify 実践編" class="rounded-lg shadow-2xl w-full h-auto object-cover">
+                        </a>
+                    </div>
+                    <p class="mt-6 text-gray-600">全著作、Amazon売れ筋ランキングカテゴリ1位を獲得</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ⑤ ご利用の流れセクション --><section id="flow" class="py-20 md:py-24 bg-[var(--color-light-bg)]">
+            <div class="container mx-auto px-6 max-w-4xl text-center scroll-reveal">
+                 <h2 class="text-3xl md:text-4xl font-bold text-[var(--color-navy)] mb-12">ご利用の流れは、わずか4ステップ</h2>
+                 <div class="relative">
+                    <!-- Dotted line --><div class="hidden md:block absolute top-1/2 left-0 w-full border-t-2 border-dashed border-gray-300" style="transform: translateY(-50%);"></div>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+                        <!-- Step 1 --><div class="text-center">
+                            <div class="relative mb-4">
+                                <div class="w-16 h-16 bg-[var(--color-gold)] text-white text-2xl font-bold rounded-full flex items-center justify-center mx-auto">1</div>
+                            </div>
+                            <h3 class="font-bold mb-2">無料ヒアリング</h3>
+                            <p class="text-sm text-gray-600">フォームからご予約。事業内容や課題を伺います。</p>
+                        </div>
+                        <!-- Step 2 --><div class="text-center">
+                            <div class="relative mb-4">
+                                <div class="w-16 h-16 bg-[var(--color-gold)] text-white text-2xl font-bold rounded-full flex items-center justify-center mx-auto">2</div>
+                            </div>
+                            <h3 class="font-bold mb-2">伴走サポート開始</h3>
+                            <p class="text-sm text-gray-600">事業計画の策定や資料作成を一緒に進めます。</p>
+                        </div>
+                        <!-- Step 3 --><div class="text-center">
+                            <div class="relative mb-4">
+                                <div class="w-16 h-16 bg-[var(--color-gold)] text-white text-2xl font-bold rounded-full flex items-center justify-center mx-auto">3</div>
+                            </div>
+                            <h3 class="font-bold mb-2">融資申請・面談</h3>
+                            <p class="text-sm text-gray-600">万全の準備で、自信を持って申請・面談に臨みます。</p>
+                        </div>
+                        <!-- Step 4 --><div class="text-center">
+                            <div class="relative mb-4">
+                                <div class="w-16 h-16 bg-green-500 text-white text-2xl font-bold rounded-full flex items-center justify-center mx-auto">4</div>
+                            </div>
+                            <h3 class="font-bold mb-2">融資実行！</h3>
+                            <p class="text-sm text-gray-600">事業のスタートダッシュを切りましょう！</p>
+                        </div>
+                    </div>
+                 </div>
+            </div>
+        </section>
+
+        <!-- ⑥ 料金・FAQセクション --><section id="faq" class="py-20 md:py-24 bg-white">
+            <div class="container mx-auto px-6 max-w-4xl scroll-reveal">
+                <!-- Pricing --><div class="text-center bg-emerald-50 border-2 border-emerald-200 p-8 md:p-12 rounded-2xl mb-20">
+                     <h2 class="text-3xl md:text-4xl font-bold text-[var(--color-navy)] mb-4">融資が実行されるまで、費用は一切かかりません。</h2>
+                     <p class="text-gray-700 text-xl mb-6">着手金・月額費用は不要。リスクなく、最高の準備を始めましょう。</p>
+                     <div class="inline-block bg-white p-6 rounded-lg shadow-md">
+                        <span class="text-lg">完全成功報酬</span>
+                        <div class="text-4xl md:text-5xl font-black my-2">融資実行額の <span class="text-emerald-600">5%</span><span class="text-xl">(税込)</span></div>
+                     </div>
+                </div>
+
+                <!-- FAQ --><div class="max-w-3xl mx-auto">
+                    <h2 class="text-3xl font-bold text-center mb-10">よくあるご質問</h2>
+                    <div class="space-y-4">
+                        <details class="p-6 border rounded-lg" open>
+                            <summary class="font-semibold cursor-pointer">全くの未経験でも大丈夫ですか？</summary>
+                            <p class="mt-4 text-gray-600 leading-relaxed">はい、問題ありません。事業アイデアの言語化からサポートしますのでご安心ください。「何をしたいか」という想いだけお持ちください。</p>
+                        </details>
+                        <details class="p-6 border rounded-lg">
+                            <summary class="font-semibold cursor-pointer">会社員を続けながらの申請も可能ですか？</summary>
+                            <p class="mt-4 text-gray-600 leading-relaxed">可能です。実務上は、安定収入が審査でプラスに働くケースもあります。あなたの状況に合わせた最適な進め方を一緒に考えましょう。</p>
+                        </details>
+                         <details class="p-6 border rounded-lg">
+                            <summary class="font-semibold cursor-pointer">相談は本当に無料ですか？</summary>
+                            <p class="mt-4 text-gray-600 leading-relaxed">はい、初回の15分間ヒアリングは完全に無料です。サービス内容にご納得いただけない限り、契約を無理強いすることは一切ありませんので、お気軽にご利用ください。</p>
+                        </details>
+                         <details class="p-6 border rounded-lg">
+                            <summary class="font-semibold cursor-pointer">どの金融機関が対象ですか？</summary>
+                            <p class="mt-4 text-gray-600 leading-relaxed">日本政策金融公庫、および各都道府県の信用保証協会を通じた制度融資が主な対象です。その他の金融機関についてもご相談可能です。</p>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="cta" class="bg-[var(--color-navy)] text-white py-20 md:py-24">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">一人で悩むのは、もうやめましょう。</h2>
+            <p class="max-w-2xl mx-auto text-gray-300 mb-10 leading-relaxed">
+                資金調達は、あなたの貴重な時間と労力を消耗するべき場所ではありません。
+                面倒で複雑な手続きは、専門家に任せてください。
+                あなたは、あなたの事業を成長させることだけに集中するべきです。
+            </p>
+            <p class="text-lg md:text-xl font-bold mb-8 text-white">
+                まずはあなたの事業の構想を、15分間だけ私にお聞かせください。
+            </p>
+            <a href="https://timerex.net/s/createground.corp_5fe3/26c6761a" target="_blank" rel="noopener noreferrer" class="cta-button inline-block bg-[var(--color-gold)] text-white font-bold text-lg py-4 px-12 rounded-full hover:bg-opacity-90">
+                無料で15分間のヒアリングを予約する
+            </a>
+            <p class="text-gray-400 text-sm mt-8">&copy; 2025 Create Ground. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- 粒子アニメーション ---
+            const canvas = document.getElementById('particle-canvas');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                let particles = [];
+                
+                const setupCanvas = () => {
+                    canvas.width = window.innerWidth;
+                    canvas.height = canvas.parentElement.offsetHeight;
+                };
+
+                class Particle {
+                    constructor(x, y, size, color, speed) {
+                        this.x = x;
+                        this.y = y;
+                        this.size = size;
+                        this.color = color;
+                        this.speed = speed;
+                        this.angle = Math.random() * 360;
+                    }
+                    draw() {
+                        ctx.beginPath();
+                        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                        ctx.fillStyle = this.color;
+                        ctx.fill();
+                    }
+                    update() {
+                        this.x += Math.cos(this.angle) * this.speed;
+                        this.y += Math.sin(this.angle) * this.speed;
+
+                        if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+                           // 画面外に出たら位置をリセット
+                            if (Math.random() > 0.5) {
+                                this.x = Math.random() > 0.5 ? 0 : canvas.width;
+                                this.y = Math.random() * canvas.height;
+                            } else {
+                                this.x = Math.random() * canvas.width;
+                                this.y = Math.random() > 0.5 ? 0 : canvas.height;
+                            }
+                        }
+                    }
+                }
+
+                const createParticles = () => {
+                    particles = [];
+                    const particleCount = Math.floor((canvas.width * canvas.height) / 15000);
+                    for (let i = 0; i < particleCount; i++) {
+                        const size = Math.random() * 1.5 + 0.5;
+                        const x = Math.random() * canvas.width;
+                        const y = Math.random() * canvas.height;
+                        const color = Math.random() > 0.3 ? 'rgba(25, 42, 77, 0.4)' : 'rgba(184, 134, 11, 0.4)';
+                        const speed = Math.random() * 0.3 + 0.1;
+                        particles.push(new Particle(x, y, size, color, speed));
+                    }
+                };
+                
+                const animate = () => {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    particles.forEach(p => {
+                        p.update();
+                        p.draw();
+                    });
+                    requestAnimationFrame(animate);
+                };
+
+                setupCanvas();
+                createParticles();
+                animate();
+
+                window.addEventListener('resize', () => {
+                    setupCanvas();
+                    createParticles();
+                });
+            }
+
+            // --- スクロール रिवीलアニメーション ---
+            const revealElements = document.querySelectorAll('.scroll-reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            revealElements.forEach(el => {
+                observer.observe(el);
+            });
+            
+            // --- スムーズスクロール ---
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetEl = document.querySelector(this.getAttribute('href'));
+                    if (targetEl) {
+                        targetEl.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
